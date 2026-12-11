@@ -1,0 +1,46 @@
+[project]
+name = "ag3nd"
+version = "0.8.0a1"
+description = "Agentic 3D modelling: a small functional geometry API (manifold3d-based) for code-writing agents"
+readme = "README.md"
+authors = [
+    { name = "Igor Elovikov", email = "igor.elovikov@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "build123d>=0.13.0",
+    "fast-simplification>=0.2.0",
+    "fonttools>=4.67.0",
+    "gpytoolbox>=0.3.8",
+    "manifold3d>=3.5.4,<4",   # 4.0 removed FillRule (shape2d, ops)
+    "mapbox-earcut>=2.1.0",
+    "moderngl>=5.13.0",
+    "numpy>=2.4",
+    "pillow>=12.3.0",
+    "pyyaml>=6.0.3",
+    "scikit-image>=0.26.0",
+    "scipy>=1.17",
+    "trimesh>=5.1.1",
+]
+
+[project.urls]
+Repository = "https://github.com/igor-elovikov/ag3nd"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[project.optional-dependencies]
+uv = ["xatlas>=0.0.9"]
+acvd = ["pyacvd>=0.3", "pyvista>=0.44"]
+
+[project.scripts]
+ag3nd = "ag3nd.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
